@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    cursor: none; /* custom cursor */
+  }
+
+  body {
+    @apply bg-navy text-white font-body overflow-x-hidden relative;
+    cursor: none;
+  }
+  
+  a, button, input, textarea {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  
+  /* Vanilla Tilt specific additions */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .transform-z-10 {
+    transform: translateZ(10px);
+  }
+  .transform-z-20 {
+    transform: translateZ(20px);
+  }
+  .transform-z-30 {
+    transform: translateZ(30px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D1A;
+}
+::-webkit-scrollbar-thumb {
+  background: #C2185B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F8BBD9;
+}
