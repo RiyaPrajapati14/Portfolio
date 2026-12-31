@@ -1,0 +1,4 @@
+[build]
+  # Recreate platform-specific binaries and launchers from the lockfile.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
