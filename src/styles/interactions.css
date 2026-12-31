@@ -1,0 +1,148 @@
+/* Interpolating the tokens also animates gradients, shadows, and their derived colors. */
+@property --selected { syntax:'<color>'; inherits:true; initial-value:#1253d3 }
+@property --accent { syntax:'<color>'; inherits:true; initial-value:#7297e5 }
+@property --button-text { syntax:'<color>'; inherits:true; initial-value:#fff }
+@property --tint { syntax:'<color>'; inherits:true; initial-value:#7297e5 }
+
+@property --reveal { syntax:'<length>'; inherits:false; initial-value:0px }
+
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition { pointer-events:none }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation:none;
+    mix-blend-mode:normal;
+  }
+  ::view-transition-new(root) {
+    mask-image:radial-gradient(circle at var(--switch-origin), #000 var(--reveal), transparent calc(var(--reveal) + 14vmax));
+    animation:reveal-mode .95s cubic-bezier(.3,0,.18,1) both;
+  }
+  @keyframes reveal-mode {
+    from { --reveal:-14vmax }
+    to { --reveal:var(--switch-radius) }
+  }
+}
+
+.color-wave {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  width: 512px;
+  height: 512px;
+  margin: -256px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    transparent 14%,
+    color-mix(in srgb,currentColor 5%, transparent) 44%,
+    color-mix(in srgb,currentColor 16%, transparent) 63%,
+    color-mix(in srgb,currentColor 9%, transparent) 72%,
+    transparent 96%);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :root {
+    --theme-duration: 0ms;
+    --color-ease: cubic-bezier(.33333,0,.66667,1);
+    transition:
+      --button-text var(--theme-duration) steps(2, jump-none),
+      --selected var(--theme-duration) var(--color-ease),
+      --accent var(--theme-duration) var(--color-ease),
+      --tint var(--theme-duration) var(--color-ease);
+  }
+  .scene img { transition:filter var(--theme-duration) var(--color-ease) }
+  .swatches button[aria-pressed=true] svg { animation:check-in .42s cubic-bezier(.25,1.65,.46,1) }
+  @keyframes check-in { from { opacity:0; transform:scale(.45) rotate(-25deg) } }
+}
+
+.mode-switch {
+  display: grid;
+  place-items: center;
+  margin: 0 14px 0 auto;
+  min-height: 44px;
+  border-radius: 24px;
+  flex: none;
+}
+.mode-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 68px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 22px;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--tint) 12%, var(--surface));
+  border: 1px solid var(--outline);
+  box-shadow: inset 0 2px 4px #0002;
+  transition: border-color .2s;
+}
+.mode-switch:hover .mode-track { border-color: var(--accent) }
+.mode-knob {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--button-text);
+  background: linear-gradient(#ffffff18,transparent),var(--selected);
+  box-shadow: 0 2px 5px #0003, inset 0 1px 1px #ffffff54, inset 0 -1px 2px #0001;
+  transition: transform .44s cubic-bezier(.32,1.55,.44,1);
+}
+.mode-knob svg {
+  grid-area: 1/1;
+  transition: transform .35s, opacity .2s;
+}
+.mode-knob svg:last-child, .mode-switch[aria-checked=true] .mode-knob svg:first-child {
+  transform: rotate(-75deg) scale(.3);
+  opacity: 0;
+}
+.mode-switch[aria-checked=true] .mode-knob svg:last-child { transform: none; opacity: 1 }
+.mode-switch[aria-checked=true] .mode-knob { transform: translateX(32px) }
+@media(max-width:900px) {
+  .mode-switch { margin-right:9px }
+  .mode-track { width:60px; height:32px; padding-inline:7px }
+  .mode-knob { width:26px }
+  .mode-switch[aria-checked=true] .mode-knob { transform: translateX(28px) }
+}
+@media(max-width:380px) { .mode-switch { margin-right:6px } }
+
+@media(prefers-reduced-motion:no-preference) {
+  .mode-knob { animation: squash .44s ease-in-out }
+  .mode-switch[aria-checked=true] .mode-knob { animation-name: squash-light }
+  .mode-switch:active .mode-knob { scale: 1.1 .84 }
+  @keyframes squash {
+    0%,100% { scale:1 }
+    37% { scale:1.26 .77 }
+    72% { scale:.89 1.1 }
+  }
+  @keyframes squash-light {
+    0%,100% { scale:1 }
+    37% { scale:1.26 .77 }
+    72% { scale:.89 1.1 }
+  }
+  .actions a:active, .talk:active, .project-card:active .preview, .more:active { transform: scale(.97) }
+  .preview { transition:transform .18s }
+  dialog[open], .theme-panel { animation: pop-in .24s cubic-bezier(.2,.85,.4,1.18) }
+  .theme-panel { transform-origin: 80% top }
+  @keyframes pop-in {
+    from { opacity:0; transform:translateY(6px) scale(.955) }
+    to { opacity:1; transform:none }
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .project-card:hover .sample {
+    transform: translateY(-2%) rotateX(var(--tilt-x,3deg)) rotateY(var(--tilt-y,0deg)) scale(1.04);
+    transition-duration:.16s;
+  }
+  .preview::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(ellipse 64% 80% at var(--spot-x,50%) var(--spot-y,50%), #ffffff36, transparent);
+    opacity:0;
+    transition:opacity .25s;
+  }
+  .preview:hover::after { opacity:1 }
+}

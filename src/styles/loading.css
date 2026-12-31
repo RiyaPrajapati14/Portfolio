@@ -1,0 +1,37 @@
+.loading-page { overflow: hidden; min-height:100svh }
+.loading-page i, .loading-computer i {
+  display:block;
+  border-radius:12px;
+  background:linear-gradient(105deg, transparent 35%, var(--line) 50%, transparent 65%) 120% 0/250% 100%,
+    color-mix(in srgb, var(--text) 7%, var(--surface));
+}
+.loading-page .header-row i { width:9%; height:38px; border-radius:24px }
+.loading-page .header-row i:first-child { width:45px; height:26px }
+.loading-page .header-row i:nth-child(2) { width:28%; height:14px }
+.loading-copy { width:43%; display:grid; gap:clamp(6px,min(1.2vw,2svh),19px) }
+.loading-copy i { width:85%; height:16px }
+.loading-copy i:first-child { width:34%; margin-bottom:2% }
+.loading-copy :is(i:nth-child(2),i:nth-child(3)) { height:clamp(32px,min(7vw,13svh),104px); width:44% }
+.loading-copy i:nth-child(3) { width:97%; margin-bottom:5% }
+.loading-copy i:nth-child(4) { height:24px }
+.loading-copy i:nth-child(6) { width:65% }
+.loading-copy i:last-child { width:50%; height:48px; margin-top:3%; border-radius:28px }
+.loading-computer { position:absolute; inset:6% 20% 14% 21%; pointer-events:none }
+.loading-computer i:first-child { height:79%; border-radius:10% }
+.loading-computer i:last-child { width:104%; margin:6% 0 0 -9%; height:13%; transform:skew(-25deg) }
+.loading-page .section > i { width:38%; height:46px; margin-bottom:34px }
+.loading-page .cards i { aspect-ratio:1.48 }
+@media(max-width:740px) {
+  .loading-copy { width:100%; gap:min(1.6svh,13px) }
+  .loading-copy i:nth-child(2),.loading-copy i:nth-child(3) { height:min(15vw,7.5svh,78px) }
+  .loading-page .header-row i:last-child { width:33% }
+}
+@media(min-width:560px) and (max-height:520px) {
+  .loading-copy { gap:1.6svh }
+  .loading-copy i { height:12px }
+  .loading-copy i:last-child { height:42px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .loading-page i, .loading-computer i { animation:shimmer 1.6s linear infinite }
+  @keyframes shimmer { to { background-position:-100% 0 } }
+}
